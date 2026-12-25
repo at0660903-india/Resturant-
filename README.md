@@ -2,7 +2,7 @@
 
 ## Status
 Done: core database (tenants, roles, RLS, 15-day trial, table limit, menu, tables, QR order, order statuses).
-**Not yet run or tested.** No web app yet. Payments, WhatsApp, inventory and the other modules are not built.
+**Not yet run or tested.** Web app: register, login, menu, table QR, customer ordering, kitchen screen. Payments, WhatsApp, inventory and the other modules are not built.
 
 ## Architecture
 - Next.js (App Router, TypeScript, Tailwind, shadcn/ui) on Netlify.
@@ -32,3 +32,11 @@ Done: core database (tenants, roles, RLS, 15-day trial, table limit, menu, table
 ## Before launch
 - GST is a single exclusive rate (default 0). CGST/SGST/IGST and invoices are still to come; have an accountant check them.
 - WhatsApp needs a Meta Business account and approved message templates.
+
+## Deploy on Netlify
+1. Run the SQL migration in Supabase.
+2. Push this folder to GitHub, then in Netlify choose "Add new project > Import from Git".
+3. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`, then deploy.
+4. In Supabase > Authentication > URL Configuration, set the Site URL to your Netlify URL and add `<that URL>/dashboard` as a redirect URL.
+
+Not yet done: rate limiting on `/api/order`, password reset.
